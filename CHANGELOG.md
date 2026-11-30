@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.1]
+
+- Upgrade pi-ai, pi-coding-agent and pi-tui to 1.7.0
+
+
 ## [0.3.0]
 
 - Show the jj bookmark and change id in the footer branch slot
