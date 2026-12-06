@@ -27,23 +27,26 @@ function render(overrides: Partial<FooterState> = {}, width = 120) {
 }
 
 describe("renderFooterLines", () => {
-	it("pads the spacer to the full width", () => {
+	it("pads the stats line to the full width", () => {
 		const { lines, text } = render({}, 120);
 
-		assert.equal(lines.length, 1);
-		assert.equal(visibleWidth(lines[0]), 120);
+		assert.equal(lines.length, 2);
+		assert.equal(visibleWidth(lines[1]), 120);
 		// left ends with the cost, right starts with the provider tag.
-		assert.ok(
-			text[0].includes("$0.000" + " ".repeat(55) + "(anthropic) claude • high"),
-			text[0],
+		const left = "↑1.5k ↓1.0k CH0.0% | $0.000";
+		const right = "(anthropic) claude • high";
+		assert.equal(
+			text[1],
+			left + " ".repeat(120 - left.length - right.length) + right,
+			text[1],
 		);
 	});
 
 	it("truncates to the width when the content does not fit", () => {
 		const { lines } = render({}, 30);
 
-		assert.equal(lines.length, 1);
-		assert.ok(visibleWidth(lines[0]) <= 30, `${visibleWidth(lines[0])} > 30`);
+		assert.equal(lines.length, 2);
+		assert.ok(visibleWidth(lines[1]) <= 30, `${visibleWidth(lines[1])} > 30`);
 	});
 
 	it("colors the cost by threshold", () => {
@@ -57,14 +60,14 @@ describe("renderFooterLines", () => {
 		assert.deepEqual(costCall(5), { color: "error", text: "$5.000" });
 	});
 
-	it("adds the second line only when statuses exist", () => {
-		assert.equal(render({ statuses: [] }).lines.length, 1);
-		assert.equal(render({ statuses: new Map<string, string>().values() }).lines.length, 1);
+	it("adds the third line only when statuses exist", () => {
+		assert.equal(render({ statuses: [] }).lines.length, 2);
+		assert.equal(render({ statuses: new Map<string, string>().values() }).lines.length, 2);
 
 		const { lines, calls } = render({ statuses: ["mcp: on", "x"] });
-		assert.equal(lines.length, 2);
+		assert.equal(lines.length, 3);
 		assert.deepEqual(callsWithColor(calls, "dim"), ["(anthropic) ", "mcp: on  x"]);
-		assert.equal(stripTerminalSequences(lines[1]), "mcp: on  x");
+		assert.equal(stripTerminalSequences(lines[2]), "mcp: on  x");
 	});
 
 	it("omits the branch and cache segments when absent", () => {
@@ -74,26 +77,25 @@ describe("renderFooterLines", () => {
 			totals: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalCost: 0 },
 		});
 
-		assert.ok(!text[0].includes("~/x ("), text[0]);
-		assert.ok(text[0].includes("~/x "), text[0]);
-		assert.deepEqual(callsWithColor(calls, "warning"), ["|", "?"]);
-		assert.ok(!text[0].includes("R"), text[0]);
-		assert.ok(!text[0].includes("W"), text[0]);
-		assert.ok(!text[0].includes("CH"), text[0]);
+		// No branch and no session name: line 1 is just the cwd, no separators.
+		assert.equal(stripTerminalSequences(text[0]), "~/x");
+		assert.deepEqual(callsWithColor(calls, "warning"), ["?"]);
+		assert.ok(!text[1].includes("R"), text[1]);
+		assert.ok(!text[1].includes("W"), text[1]);
+		assert.ok(!text[1].includes("CH"), text[1]);
 	});
 
-	it("renders the branch in parentheses after the cwd", () => {
+	it("renders the branch in accent between the cwd and the session", () => {
 		const { calls, text } = render({ branch: "main" });
 
-		assert.equal(callsWithColor(calls, "syntaxComment")[0], "~/x (main) ");
-		assert.ok(text[0].includes("~/x (main) |"), text[0]);
+		assert.deepEqual(callsWithColor(calls, "accent"), ["main"]);
+		assert.equal(stripTerminalSequences(text[0]), "~/x • main");
 	});
 
-	it("renders the session name as ' • name' into line 1", () => {
-		const { calls, text } = render({ sessionName: "work" });
+	it("renders the session name as a third segment of line 1", () => {
+		const { text } = render({ sessionName: "work" });
 
-		assert.equal(callsWithColor(calls, "syntaxComment")[0], "~/x (main) • work ");
-		assert.ok(text[0].includes("~/x (main) • work |"), text[0]);
+		assert.equal(stripTerminalSequences(text[0]), "~/x • main • work");
 	});
 
 	it("renders '?' when the context percent is unknown but tokens are not", () => {
@@ -117,7 +119,7 @@ describe("renderFooterLines", () => {
 
 		// trigger = 100_000 - 20_000 = 80_000; 40_000 / 80_000 = 0.5 => warning.
 		assert.ok(callsWithColor(calls, "warning").includes("25.0%/100.0k ↻"));
-		assert.ok(text[0].includes(" | 25.0%/100.0k ↻ | "), text[0]);
+		assert.ok(text[1].includes(" | 25.0%/100.0k ↻ | "), text[1]);
 	});
 
 	it("includes cache stats when present", () => {
@@ -125,7 +127,7 @@ describe("renderFooterLines", () => {
 			totals: { input: 1500, output: 1000, cacheRead: 2000, cacheWrite: 300, totalCost: 0 },
 		});
 
-		assert.ok(text[0].includes("↑1.5k ↓1.0k R2.0k W300 CH57.1%"), text[0]);
+		assert.ok(text[1].includes("↑1.5k ↓1.0k R2.0k W300 CH57.1%"), text[1]);
 	});
 
 	it("renders the thinking label with its level token", () => {

@@ -503,7 +503,7 @@ describe("footer jj branch slot", () => {
 	it("keeps the git branch outside a jj repo", async () => {
 		const { line, execCalls } = await mountFooter({ cwd: "/x", branch: "main", existsSync: () => false });
 		const text = line();
-		assert.ok(text.includes("(main)"), text);
+		assert.ok(text.endsWith(" • main"), text);
 		// The jj separator never appears on the plain-git path, and nothing spawned.
 		assert.ok(!text.includes("\u00b7"), text);
 		assert.equal(execCalls.length, 0);
@@ -528,7 +528,7 @@ describe("footer jj branch slot", () => {
 			line(); // starts the probe from the render path
 			await settle();
 
-			assert.ok(line().includes(`(${JJ_LABEL})`), line());
+			assert.ok(line().endsWith(` • ${JJ_LABEL}`), line());
 			assert.ok(!line().includes("(detached)"), line());
 			assert.equal(execCalls.length, 1);
 			assert.equal(execCalls[0].args[0], "--ignore-working-copy");
@@ -572,7 +572,7 @@ describe("footer jj branch slot", () => {
 			for (const listener of footerState.listeners) listener();
 			await settle();
 			assert.equal(execCalls.length, 2);
-			assert.ok(stripTerminalSequences(component.render(200)[0] ?? "").includes(`(${JJ_LABEL})`));
+			assert.ok(stripTerminalSequences(component.render(200)[0] ?? "").endsWith(` • ${JJ_LABEL}`));
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}

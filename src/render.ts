@@ -45,7 +45,7 @@ export function thinkingThemeToken(level: string | undefined): ThemeColor {
   }
 }
 
-/** Renders the footer lines for `width` (same layout and colors as the source). */
+/** Renders the footer lines for `width`. */
 export function renderFooterLines(
   state: FooterState,
   theme: ThemeLike,
@@ -76,14 +76,19 @@ export function renderFooterLines(
     ? renderContextDisplay(state.usage, state.compaction, modelKey, theme)
     : "";
 
-  // CWD + branch + session name + yellow separator.
-  const branchStr = state.branch ? ` (${state.branch})` : "";
-  const sessionStr = state.sessionName ? ` • ${state.sessionName}` : "";
+  // Line 1: cwd • branch • session. The branch renders in the theme's accent
+  // color; cwd and session name stay in syntaxComment. Omitted segments drop
+  // their separator too.
+  const segments = [theme.fg("syntaxComment", state.cwd)];
+  if (state.branch) segments.push(theme.fg("accent", state.branch));
+  if (state.sessionName) {
+    segments.push(theme.fg("syntaxComment", state.sessionName));
+  }
+  const line1 = segments.join(theme.fg("syntaxComment", " • "));
 
-  const line1Left =
-    theme.fg("syntaxComment", state.cwd + branchStr + sessionStr + " ") +
-    theme.fg("warning", "|") +
-    theme.fg("syntaxComment", " " + stats.join(" ")) +
+  // Line 2, left: stats + context + cost with yellow separators.
+  const line2Left =
+    theme.fg("syntaxComment", stats.join(" ")) +
     (contextDisplay ? " " + theme.fg("warning", "|") + " " + contextDisplay : "") +
     theme.fg("mdListBullet", " | ") +
     costStr;
@@ -95,19 +100,21 @@ export function renderFooterLines(
   const modelName = state.model?.id || "?";
   const thinkingLabel = state.thinkingLevel ? ` \u2022 ${state.thinkingLevel}` : "";
 
-  const line1Right =
+  const line2Right =
     theme.fg("dim", providerTag) +
     theme.fg("warning", modelName) +
     theme.fg(thinkingThemeToken(state.thinkingLevel), thinkingLabel);
 
-  // Second line: extension statuses (MCP).
-  const line2 = [...state.statuses].join("  ");
+  // Third line: extension statuses (MCP).
+  const statusLine = [...state.statuses].join("  ");
 
   // Layout
   const spacer = " ".repeat(
-    Math.max(1, width - visibleWidth(line1Left) - visibleWidth(line1Right))
+    Math.max(1, width - visibleWidth(line2Left) - visibleWidth(line2Right))
   );
-  const line1 = truncateToWidth(line1Left + spacer + line1Right, width);
+  const line2 = truncateToWidth(line2Left + spacer + line2Right, width);
 
-  return line2 ? [line1, theme.fg("dim", line2)] : [line1];
+  const lines = [line1, line2];
+  if (statusLine) lines.push(theme.fg("dim", statusLine));
+  return lines;
 }

@@ -62,7 +62,7 @@ describe("footer entry", () => {
 		let renders = 0;
 		const component = factory({ requestRender: () => (renders += 1) }, theme, footerData);
 
-		assert.deepEqual(component.render(80).length, 1);
+		assert.deepEqual(component.render(80).length, 2);
 		for (const listener of state.listeners) listener();
 		assert.equal(renders, 1);
 		component.dispose?.();
@@ -115,21 +115,22 @@ describe("footer entry", () => {
 			statuses: [["mcp", "ctx7 ready"]],
 		});
 		const lines = factory({ requestRender: () => {} }, theme, footerData).render(200);
-		const text = stripTerminalSequences(lines[0]);
+		const line1 = stripTerminalSequences(lines[0]);
 		const line2 = stripTerminalSequences(lines[1] ?? "");
 
-		assert.ok(text.startsWith("~/projects/demo"), text);
-		assert.ok(text.includes("(main) • work "), text);
-		assert.ok(text.includes("↑1.0k ↓500"), text);
-		assert.ok(text.includes("$0.003"), text);
-		assert.ok(text.includes("(anthropic) claude-sonnet • high"), text);
-		assert.ok(text.includes(" | 25.0%/100.0k ↻ | "), text);
-		assert.equal(line2, "ctx7 ready");
+		// Line 1: location segments only.
+		assert.equal(line1, "~/projects/demo • main • work");
+		// Line 2: stats, context, cost, right-aligned model.
+		assert.ok(line2.includes("↑1.0k ↓500"), line2);
+		assert.ok(line2.includes("$0.003"), line2);
+		assert.ok(line2.includes("(anthropic) claude-sonnet • high"), line2);
+		assert.ok(line2.includes(" | 25.0%/100.0k ↻ | "), line2);
+		assert.equal(stripTerminalSequences(lines[2] ?? ""), "ctx7 ready");
 
 		// The colors pin the wiring too: " • high" uses the thinking token, and
 		// warning (not syntaxComment) on the context segment depends on the
 		// compaction reserve: 40k/80k = 0.5, versus 0.478 with the 16384 default.
 		assert.deepEqual(callsWithColor(calls, "thinkingHigh"), [" • high"]);
-		assert.ok(callsWithColor(calls, "warning").includes("25.0%/100.0k ↻"), text);
+		assert.ok(callsWithColor(calls, "warning").includes("25.0%/100.0k ↻"), line2);
 	});
 });
