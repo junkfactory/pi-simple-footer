@@ -1,14 +1,18 @@
 # Changelog
 
+## [0.4.0]
+
+- Restructure the footer: line 1 shows `cwd • branch • session`, line 2 shows token stats, context window, cost, and the right-aligned model and thinking level, and line 3 shows the extension statuses
+- Render the branch in the theme's accent color and drop its parentheses
+- Upgrade pi-ai, pi-coding-agent and pi-tui to 1.8.0
+
 ## [0.3.1]
 
 - Upgrade pi-ai, pi-coding-agent and pi-tui to 1.7.0
 
-
 ## [0.3.0]
 
 - Show the jj bookmark and change id in the footer branch slot
-
 
 ## [0.2.0]
 
