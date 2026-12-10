@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.0]
+
+- Add usage glyph to the token stats line
+
+
 ## [0.4.0]
 
 - Restructure the footer: line 1 shows `cwd • branch • session`, line 2 shows token stats, context window, cost, and the right-aligned model and thinking level, and line 3 shows the extension statuses
