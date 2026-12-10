@@ -35,6 +35,7 @@ Line 2, left to right:
 
 | Segment | Content |
 | --- | --- |
+| Usage glyph | `◆` in the theme's `mdListBullet` color, matching the separators |
 | Tokens | `↑<input> ↓<output>`; `R<cacheRead>`/`W<cacheWrite>` only when non-zero |
 | Cache hit | `CH<hit>%` — `cacheRead / (cacheRead + input)` |
 | Context | `<percent>%/<window> ↻`; `?` when the percent is unknown, `↻` when auto-compact is enabled |

@@ -45,6 +45,9 @@ export function thinkingThemeToken(level: string | undefined): ThemeColor {
   }
 }
 
+/** Leading line-2 glyph: marks the token-usage stats, colored like the separators. */
+const USAGE_GLYPH = "◆";
+
 /** Renders the footer lines for `width`. */
 export function renderFooterLines(
   state: FooterState,
@@ -86,8 +89,11 @@ export function renderFooterLines(
   }
   const line1 = segments.join(theme.fg("syntaxComment", " • "));
 
-  // Line 2, left: stats + context + cost with yellow separators.
+  // Line 2, left: usage glyph + stats + context + cost. The glyph shares the
+  // mdListBullet color of the separators so it never blends into the stats.
   const line2Left =
+    theme.fg("mdListBullet", USAGE_GLYPH) +
+    " " +
     theme.fg("syntaxComment", stats.join(" ")) +
     (contextDisplay ? " " + theme.fg("warning", "|") + " " + contextDisplay : "") +
     theme.fg("mdListBullet", " | ") +
