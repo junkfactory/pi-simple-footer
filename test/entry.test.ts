@@ -127,10 +127,11 @@ describe("footer entry", () => {
 		assert.ok(line2.includes(" | 25.0%/100.0k ↻ | "), line2);
 		assert.equal(stripTerminalSequences(lines[2] ?? ""), "ctx7 ready");
 
-		// The colors pin the wiring too: " • high" uses the thinking token, and
-		// warning (not syntaxComment) on the context segment depends on the
-		// compaction reserve: 40k/80k = 0.5, versus 0.478 with the 16384 default.
-		assert.deepEqual(callsWithColor(calls, "thinkingHigh"), [" • high"]);
+		// The colors pin the wiring too: the session name and " • high" share the
+		// thinking token, and warning (not syntaxComment) on the context segment
+		// depends on the compaction reserve: 40k/80k = 0.5, versus 0.478 with the
+		// 16384 default.
+		assert.deepEqual(callsWithColor(calls, "thinkingHigh"), ["work", " • high"]);
 		assert.ok(callsWithColor(calls, "warning").includes("25.0%/100.0k ↻"), line2);
 	});
 });

@@ -80,12 +80,12 @@ export function renderFooterLines(
     : "";
 
   // Line 1: cwd • branch • session. The branch renders in the theme's accent
-  // color; cwd and session name stay in syntaxComment. Omitted segments drop
-  // their separator too.
+  // color; the session name follows the thinking-effort color of line 2's
+  // level label. Omitted segments drop their separator too.
   const segments = [theme.fg("syntaxComment", state.cwd)];
   if (state.branch) segments.push(theme.fg("accent", state.branch));
   if (state.sessionName) {
-    segments.push(theme.fg("syntaxComment", state.sessionName));
+    segments.push(theme.fg(thinkingThemeToken(state.thinkingLevel), state.sessionName));
   }
   const line1 = segments.join(theme.fg("syntaxComment", " • "));
 

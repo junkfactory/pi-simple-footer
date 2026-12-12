@@ -106,6 +106,19 @@ describe("renderFooterLines", () => {
 		assert.equal(stripTerminalSequences(text[0]), "~/x • main • work");
 	});
 
+	it("colors the session name like the thinking level", () => {
+		const { calls } = render({ sessionName: "work" });
+
+		assert.ok(callsWithColor(calls, "thinkingHigh").includes("work"));
+		assert.ok(!callsWithColor(calls, "syntaxComment").includes("work"));
+	});
+
+	it("falls back to dim for the session name without a thinking level", () => {
+		const { calls } = render({ sessionName: "work", thinkingLevel: undefined });
+
+		assert.ok(callsWithColor(calls, "dim").includes("work"));
+	});
+
 	it("renders '?' when the context percent is unknown but tokens are not", () => {
 		const { calls } = render({
 			usage: { contextWindow: 100_000, tokens: 1000, percent: null },
