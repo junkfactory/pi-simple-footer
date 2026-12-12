@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.0]
+
+- Color the session title like the thinking level
+
+
 ## [0.5.0]
 
 - Add usage glyph to the token stats line
