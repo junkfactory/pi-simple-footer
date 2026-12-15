@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.1]
+
+- Use π as the token-usage glyph
+
+
 ## [0.6.0]
 
 - Color the session title like the thinking level
