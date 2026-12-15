@@ -46,7 +46,7 @@ export function thinkingThemeToken(level: string | undefined): ThemeColor {
 }
 
 /** Leading line-2 glyph: marks the token-usage stats, colored like the separators. */
-const USAGE_GLYPH = "◆";
+const USAGE_GLYPH = "π";
 
 /** Renders the footer lines for `width`. */
 export function renderFooterLines(

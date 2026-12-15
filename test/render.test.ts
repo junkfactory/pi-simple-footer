@@ -33,7 +33,7 @@ describe("renderFooterLines", () => {
 		assert.equal(lines.length, 2);
 		assert.equal(visibleWidth(lines[1]), 120);
 		// left ends with the cost, right starts with the provider tag.
-		const left = "◆ ↑1.5k ↓1.0k CH0.0% | $0.000";
+		const left = "π ↑1.5k ↓1.0k CH0.0% | $0.000";
 		const right = "(anthropic) claude • high";
 		assert.equal(
 			text[1],
@@ -46,8 +46,8 @@ describe("renderFooterLines", () => {
 		const { calls, text } = render({});
 
 		// The glyph comes first; the trailing " | " separator is the second call.
-		assert.deepEqual(callsWithColor(calls, "mdListBullet"), ["◆", " | "]);
-		assert.ok(text[1].startsWith("◆ ↑1.5k ↓1.0k"), text[1]);
+		assert.deepEqual(callsWithColor(calls, "mdListBullet"), ["π", " | "]);
+		assert.ok(text[1].startsWith("π ↑1.5k ↓1.0k"), text[1]);
 	});
 
 	it("truncates to the width when the content does not fit", () => {
