@@ -27,7 +27,7 @@ Line 1, left to right, joined by `•`:
 
 | Segment | Content |
 | --- | --- |
-| Location | `~`-shortened cwd. |
+| Location | `~`-shortened cwd, prefixed with the folder glyph `` in the theme's `accent` color. |
 | VCS | The branch in the theme's `accent` color: the git branch, or in a jj repo the working copy's own bookmark, falling back to the most recent one on its ancestors when it has none, plus the working-copy change id, e.g. `main·qlvu`, with `!` when the working copy is conflicted. With no reachable bookmark the change id stands alone (`qlvu`); several bookmarks on one change are listed space-separated (`main next·qlvu`). The probe is asynchronous: a branch-change or repo-change event re-probes immediately, otherwise at most once per 30 s, and a failed probe keeps the last shown label. The segment is omitted when no branch resolves: a jj repo whose probe has not succeeded yet, or git at a detached HEAD (pi's `detached` label carries no information). |
 | Session | The session name, only for a named session, in the same color as line 2's thinking-level label. |
 

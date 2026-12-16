@@ -45,6 +45,9 @@ export function thinkingThemeToken(level: string | undefined): ThemeColor {
   }
 }
 
+/** Leading line-1 glyph: marks the cwd, colored like the branch. */
+const CWD_GLYPH = "\u{F07B}";
+
 /** Leading line-2 glyph: marks the token-usage stats, colored like the separators. */
 const USAGE_GLYPH = "π";
 
@@ -82,7 +85,9 @@ export function renderFooterLines(
   // Line 1: cwd • branch • session. The branch renders in the theme's accent
   // color; the session name follows the thinking-effort color of line 2's
   // level label. Omitted segments drop their separator too.
-  const segments = [theme.fg("syntaxComment", state.cwd)];
+  const segments = [
+    theme.fg("accent", CWD_GLYPH) + theme.fg("syntaxComment", `  ${state.cwd}`),
+  ];
   if (state.branch) segments.push(theme.fg("accent", state.branch));
   if (state.sessionName) {
     segments.push(theme.fg(thinkingThemeToken(state.thinkingLevel), state.sessionName));
@@ -93,7 +98,7 @@ export function renderFooterLines(
   // mdListBullet color of the separators so it never blends into the stats.
   const line2Left =
     theme.fg("mdListBullet", USAGE_GLYPH) +
-    " " +
+    "  " +
     theme.fg("syntaxComment", stats.join(" ")) +
     (contextDisplay ? " " + theme.fg("warning", "|") + " " + contextDisplay : "") +
     theme.fg("mdListBullet", " | ") +

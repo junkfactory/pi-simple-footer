@@ -1,19 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+- Add a folder glyph before the cwd
+- Widen the glyph gaps to two spaces so the cwd and the token stats align
+
 ## [0.6.1]
 
 - Use π as the token-usage glyph
-
 
 ## [0.6.0]
 
 - Color the session title like the thinking level
 
-
 ## [0.5.0]
 
 - Add usage glyph to the token stats line
-
 
 ## [0.4.0]
 

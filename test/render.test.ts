@@ -33,7 +33,7 @@ describe("renderFooterLines", () => {
 		assert.equal(lines.length, 2);
 		assert.equal(visibleWidth(lines[1]), 120);
 		// left ends with the cost, right starts with the provider tag.
-		const left = "π ↑1.5k ↓1.0k CH0.0% | $0.000";
+		const left = "π  ↑1.5k ↓1.0k CH0.0% | $0.000";
 		const right = "(anthropic) claude • high";
 		assert.equal(
 			text[1],
@@ -47,7 +47,7 @@ describe("renderFooterLines", () => {
 
 		// The glyph comes first; the trailing " | " separator is the second call.
 		assert.deepEqual(callsWithColor(calls, "mdListBullet"), ["π", " | "]);
-		assert.ok(text[1].startsWith("π ↑1.5k ↓1.0k"), text[1]);
+		assert.ok(text[1].startsWith("π  ↑1.5k ↓1.0k"), text[1]);
 	});
 
 	it("truncates to the width when the content does not fit", () => {
@@ -85,8 +85,8 @@ describe("renderFooterLines", () => {
 			totals: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, totalCost: 0 },
 		});
 
-		// No branch and no session name: line 1 is just the cwd, no separators.
-		assert.equal(stripTerminalSequences(text[0]), "~/x");
+		// No branch and no session name: line 1 is just the glyph + cwd, no separators.
+		assert.equal(stripTerminalSequences(text[0]), "\u{F07B}  ~/x");
 		assert.deepEqual(callsWithColor(calls, "warning"), ["?"]);
 		assert.ok(!text[1].includes("R"), text[1]);
 		assert.ok(!text[1].includes("W"), text[1]);
@@ -96,14 +96,21 @@ describe("renderFooterLines", () => {
 	it("renders the branch in accent between the cwd and the session", () => {
 		const { calls, text } = render({ branch: "main" });
 
-		assert.deepEqual(callsWithColor(calls, "accent"), ["main"]);
-		assert.equal(stripTerminalSequences(text[0]), "~/x • main");
+		assert.deepEqual(callsWithColor(calls, "accent"), ["\u{F07B}", "main"]);
+		assert.equal(stripTerminalSequences(text[0]), "\u{F07B}  ~/x • main");
+	});
+
+	it("colors the folder glyph like the branch and keeps the cwd muted", () => {
+		const { calls } = render();
+
+		assert.ok(callsWithColor(calls, "accent").includes("\u{F07B}"));
+		assert.ok(callsWithColor(calls, "syntaxComment").includes("  ~/x"));
 	});
 
 	it("renders the session name as a third segment of line 1", () => {
 		const { text } = render({ sessionName: "work" });
 
-		assert.equal(stripTerminalSequences(text[0]), "~/x • main • work");
+		assert.equal(stripTerminalSequences(text[0]), "\u{F07B}  ~/x • main • work");
 	});
 
 	it("colors the session name like the thinking level", () => {

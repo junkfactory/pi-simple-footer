@@ -119,7 +119,7 @@ describe("footer entry", () => {
 		const line2 = stripTerminalSequences(lines[1] ?? "");
 
 		// Line 1: location segments only.
-		assert.equal(line1, "~/projects/demo • main • work");
+		assert.equal(line1, "\u{F07B}  ~/projects/demo • main • work");
 		// Line 2: stats, context, cost, right-aligned model.
 		assert.ok(line2.includes("↑1.0k ↓500"), line2);
 		assert.ok(line2.includes("$0.003"), line2);
