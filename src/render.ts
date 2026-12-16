@@ -104,9 +104,9 @@ export function renderFooterLines(
     theme.fg("mdListBullet", " | ") +
     costStr;
 
-  // Right side: (provider) model (yellow) + thinking (color-coded).
+  // Right side: provider/model (yellow) + thinking (color-coded).
   const providerTag = state.model?.provider
-    ? `(${state.model.provider}) `
+    ? `${state.model.provider}/`
     : "";
   const modelName = state.model?.id || "?";
   const thinkingLabel = state.thinkingLevel ? ` \u2022 ${state.thinkingLevel}` : "";

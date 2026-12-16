@@ -41,7 +41,7 @@ Line 2, left to right:
 | Context | `<percent>%/<window> ↻`; `?` when the percent is unknown, `↻` when auto-compact is enabled |
 | Cost | `$<cost>` — `success` below $1, `warning` from $1, `error` from $5 |
 
-Line 2, right side: `(provider)` dim, the model id in the warning color, and
+Line 2, right side: `provider/` dim, the model id in the warning color, and
 `• <thinking level>` colored per level.
 
 The context segment colors against the actual auto-compaction trigger

@@ -34,7 +34,7 @@ describe("renderFooterLines", () => {
 		assert.equal(visibleWidth(lines[1]), 120);
 		// left ends with the cost, right starts with the provider tag.
 		const left = "π  ↑1.5k ↓1.0k CH0.0% | $0.000";
-		const right = "(anthropic) claude • high";
+		const right = "anthropic/claude • high";
 		assert.equal(
 			text[1],
 			left + " ".repeat(120 - left.length - right.length) + right,
@@ -74,7 +74,7 @@ describe("renderFooterLines", () => {
 
 		const { lines, calls } = render({ statuses: ["mcp: on", "x"] });
 		assert.equal(lines.length, 3);
-		assert.deepEqual(callsWithColor(calls, "dim"), ["(anthropic) ", "mcp: on  x"]);
+		assert.deepEqual(callsWithColor(calls, "dim"), ["anthropic/", "mcp: on  x"]);
 		assert.equal(stripTerminalSequences(lines[2]), "mcp: on  x");
 	});
 

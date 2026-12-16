@@ -123,7 +123,7 @@ describe("footer entry", () => {
 		// Line 2: stats, context, cost, right-aligned model.
 		assert.ok(line2.includes("↑1.0k ↓500"), line2);
 		assert.ok(line2.includes("$0.003"), line2);
-		assert.ok(line2.includes("(anthropic) claude-sonnet • high"), line2);
+		assert.ok(line2.includes("anthropic/claude-sonnet • high"), line2);
 		assert.ok(line2.includes(" | 25.0%/100.0k ↻ | "), line2);
 		assert.equal(stripTerminalSequences(lines[2] ?? ""), "ctx7 ready");
 
