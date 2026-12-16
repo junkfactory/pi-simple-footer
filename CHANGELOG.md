@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.0]
+
+- Render the status line provider tag as provider/model
+
+
 ## [0.7.0]
 
 - Add a folder glyph before the cwd
