@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.7.0]
 
 - Add a folder glyph before the cwd
 - Widen the glyph gaps to two spaces so the cwd and the token stats align
