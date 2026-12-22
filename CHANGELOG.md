@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.1]
+
+- Bump pi deps to 1.11.0
+
+
 ## [0.8.0]
 
 - Render the status line provider tag as provider/model
